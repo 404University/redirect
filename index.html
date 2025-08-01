@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    const webhookURL = "https://discordapp.com/api/webhooks/1400862347299520582/5CSaCGGc4Dn3BBtJYNkBukVmMx_4imeMyfslzaIbvj9iegFDxzKm2OHwrHzwQKUolwvK"; // <- Nahraď svou URL
+
+    const data = {
+      content: `🧠 **New access logged**:
+• Time: ${new Date().toISOString()}
+• User-Agent: ${navigator.userAgent}
+• Referrer: ${document.referrer}
+• Page URL: ${window.location.href}
+• Screen: ${window.screen.width}x${window.screen.height}
+• Language: ${navigator.language}
+• Platform: ${navigator.platform}`
+    };
+
+    fetch(webhookURL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    }).finally(() => {
+      // Přesměrování na YouTube video
+      window.location.href = "https://www.youtu.be/4Fy9PcTYm90"; // <- Nahraď svým videem
+    });
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
